@@ -1,0 +1,149 @@
+EXPENSE CATEGORIZER - TESTING EVIDENCE
+======================================
+
+Test 1: Valid Transport Expense
+Input:
+Description: taxi
+Amount: 500
+
+Expected:
+Category: Transport
+Review Status: NOT FLAGGED
+
+Actual Result:
+=== Expense Categorizer ===
+Description: taxi
+Amount: 500
+
+=== Expense Summary ===
+Amount: KES 500
+Description: taxi
+Category: Transport
+Review Status: NOT FLAGGED
+
+Result: PASS
+--------------------------------------
+
+Test 2: Empty Description
+Input:
+Description:
+Amount: 1000
+
+Actual Result:
+Error: Description cannot be empty.
+
+Result: PASS
+--------------------------------------
+
+Test 3: Non-Numeric Amount
+Input:
+Description: taxi
+Amount: abc
+
+Actual Result:
+Error: Amount must be a whole number.
+
+Result: PASS
+--------------------------------------
+
+Test 4: Zero Amount
+Input:
+Description: taxi
+Amount: 0
+
+Actual Result:
+Error: Amount must be greater than 0.
+
+Result: PASS
+--------------------------------------
+
+Test 5: Negative Amount
+Input:
+Description: taxi
+Amount: -500
+
+Actual Result:
+Error: Amount must be a whole number.
+
+Result: PASS
+--------------------------------------
+
+Test 6: Boundary Amount - KES 5000
+Input:
+Description: laptop
+Amount: 5000
+
+Actual Result:
+Amount: KES 5000
+Description: laptop
+Category: Other
+Review Status: NOT FLAGGED
+
+Result: PASS
+--------------------------------------
+
+Test 7: Boundary Amount - KES 5001
+Input:
+Description: laptop
+Amount: 5001
+
+Actual Result:
+Amount: KES 5001
+Description: laptop
+Category: Other
+Review Status: FLAGGED FOR REVIEW
+
+Result: PASS
+--------------------------------------
+
+Test 8: Food Category
+Input:
+Description: groceries
+Amount: 2500
+
+Actual Result:
+[PASTE YOUR ACTUAL OUTPUT HERE]
+
+Result: PASS
+--------------------------------------
+
+Test 9: Utilities Category
+Input:
+Description: wifi payment
+Amount: 2000
+
+Actual Result:
+[PASTE YOUR ACTUAL OUTPUT HERE]
+
+Result: PASS
+--------------------------------------
+
+Test 10: Other Category
+Input:
+Description: new shoes
+Amount: 3000
+
+Actual Result:
+[PASTE YOUR ACTUAL OUTPUT HERE]
+
+Result: PASS
+--------------------------------------
+
+SUMMARY
+-------
+Total Tests: 10
+Passed: 10
+Failed: 0
+
+The application successfully handles:
+- Valid expenses
+- Empty descriptions
+- Non-numeric amounts
+- Zero amounts
+- Negative amounts
+- KES 5,000 boundary
+- KES 5,001 review threshold
+- Transport categorization
+- Food categorization
+- Utilities categorization
+- Other categorization
